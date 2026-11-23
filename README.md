@@ -25,6 +25,8 @@ Populate private KV separately with gzip-compressed HTML encoded as base64 **str
 
 - `report.html.gz.b64` for `/` and `/index.html`
 - `report-static.html.gz.b64` for `/static`
+- `black-friday-early-2026.html.gz.b64` for `/black-friday`
+- `black-friday-early-2026-static.html.gz.b64` for `/black-friday/static`
 
 Do not commit report input/output, upload it as a public Pages asset, or place credentials in this repository. `.gitignore` is an additional precaution, not a data-loss prevention mechanism.
 
@@ -34,7 +36,7 @@ Cloudflare Access must protect **both the production/custom hostname and preview
 
 Only `Cf-Access-Jwt-Assertion` is accepted. The wrapper checks the configured issuer, allowed audience, expiry, optional not-before, and exact case-insensitive company email domain, then cryptographically verifies RS256 via WebCrypto against `${ACCESS_ISSUER}/cdn-cgi/access/certs`. Key discovery never follows the JWT issuer, key URLs, or redirects. An email header alone grants no access. Missing configuration, invalid JWTs, or unavailable signing keys fail closed with 403. No authentication tokens are logged. The same configured audience set applies on either hostname; a hostname alone never grants authorization.
 
-After successful authorization, only GET/HEAD and the three declared paths are served. Unsupported methods return 405; unknown paths return 404. Authentication failures take precedence (403) over method/path errors. Missing/unreadable KV data returns a generic 503 without internal details. HEAD responses have no body. All responses use private/no-store caching, nosniff, noindex/nofollow, and no-referrer headers.
+After successful authorization, only GET/HEAD and the declared paths are served. Unsupported methods return 405; unknown paths return 404. Authentication failures take precedence (403) over method/path errors. Missing/unreadable KV data returns a generic 503 without internal details. HEAD responses have no body. All responses use private/no-store caching, nosniff, noindex/nofollow, and no-referrer headers.
 
 This is a **snapshot delivery wrapper**, not an automatic source refresh pipeline. Updating source systems does not update the HTML. A separate authorized publisher must refresh the two private KV values. Account configuration, KV population, deployment, and live Access verification are separate operator steps.
 

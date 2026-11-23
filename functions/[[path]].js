@@ -5,6 +5,15 @@ const securityHeaders = {
   'Referrer-Policy': 'no-referrer',
 };
 
+// Exact path -> private KV key. A Map (not an object) so inherited names never match.
+const routes = new Map([
+  ['/', 'report.html.gz.b64'],
+  ['/index.html', 'report.html.gz.b64'],
+  ['/static', 'report-static.html.gz.b64'],
+  ['/black-friday', 'black-friday-early-2026.html.gz.b64'],
+  ['/black-friday/static', 'black-friday-early-2026-static.html.gz.b64'],
+]);
+
 function reply(body, status, extra = {}) {
   return new Response(body, { status, headers: { ...securityHeaders, ...extra } });
 }
@@ -54,7 +63,7 @@ export async function onRequest({ request, env }) {
   if (!await authorized(request, env)) return reply(request.method === 'HEAD' ? null : 'Forbidden', 403);
   if (request.method !== 'GET' && request.method !== 'HEAD') return reply('Method not allowed', 405, { Allow: 'GET, HEAD' });
   const path = new URL(request.url).pathname;
-  const key = path === '/' || path === '/index.html' ? 'report.html.gz.b64' : path === '/static' ? 'report-static.html.gz.b64' : null;
+  const key = routes.get(path);
   if (!key) return reply(request.method === 'HEAD' ? null : 'Not found', 404);
   try {
     const encoded = await env.REPORTS.get(key);

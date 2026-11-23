@@ -52,12 +52,12 @@ test('valid cryptographically signed identity receives private gzipped HTML', as
 
 test('only declared paths map to private KV keys', async () => {
   const jwt = await token();
-  for (const [path, key] of [['/', 'report.html.gz.b64'], ['/index.html', 'report.html.gz.b64'], ['/static', 'report-static.html.gz.b64']]) {
+  for (const [path, key] of [['/', 'report.html.gz.b64'], ['/index.html', 'report.html.gz.b64'], ['/static', 'report-static.html.gz.b64'], ['/black-friday', 'black-friday-early-2026.html.gz.b64'], ['/black-friday/static', 'black-friday-early-2026-static.html.gz.b64']]) {
     const { response, reads } = await run({ jwt, path });
     assert.equal(response.status, 200);
     assert.deepEqual(reads, [key]);
   }
-  for (const path of ['/other', '/static/', '/_routes.json', '/report.html.gz.b64']) {
+  for (const path of ['/other', '/static/', '/_routes.json', '/report.html.gz.b64', '/black-friday/', '/black-friday/other', '/Black-Friday', '/black-friday-early-2026.html.gz.b64', '/__proto__', '/constructor', '/toString']) {
     const { response, reads } = await run({ jwt, path });
     assert.equal(response.status, 404);
     assert.deepEqual(reads, []);
