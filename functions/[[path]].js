@@ -12,6 +12,8 @@ const routes = new Map([
   ['/static', 'report-static.html.gz.b64'],
   ['/black-friday', 'black-friday-early-2026.html.gz.b64'],
   ['/black-friday/static', 'black-friday-early-2026-static.html.gz.b64'],
+  ['/growth', 'growth-engine.html.gz.b64'],
+  ['/growth/static', 'growth-engine-static.html.gz.b64'],
 ]);
 
 function reply(body, status, extra = {}) {

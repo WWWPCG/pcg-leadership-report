@@ -27,6 +27,8 @@ Populate private KV separately with gzip-compressed HTML encoded as base64 **str
 - `report-static.html.gz.b64` for `/static`
 - `black-friday-early-2026.html.gz.b64` for `/black-friday`
 - `black-friday-early-2026-static.html.gz.b64` for `/black-friday/static`
+- `growth-engine.html.gz.b64` for `/growth`
+- `growth-engine-static.html.gz.b64` for `/growth/static`
 
 Do not commit report input/output, upload it as a public Pages asset, or place credentials in this repository. `.gitignore` is an additional precaution, not a data-loss prevention mechanism.
 
